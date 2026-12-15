@@ -1,0 +1,125 @@
+﻿/* Pigments shared by the village, hill borders and café */
+.page{
+ --ridge:#e2e9c8;--lawn:#c9dfba;--hedge:#94be94;--leafmark:#557958;
+ --fence:#fff1db;--lane:#feefce;--stone:#dbbf97;
+}
+.night{
+ --paper:#262540;--wash:#393359;--stock:#332f4c;--sage:#30434f;
+ --ridge:#65608d;--lawn:#4d6275;--hedge:#365765;--leafmark:#84a5a4;
+ --fence:#9984b3;--lane:#9f91b4;--stone:#776c96;
+}
+.night .sky,.night .tree,.night .hills{filter:none}
+.night .clouds{fill:#575579;stroke:#827aa4}
+.night .birds{display:none}
+.night .crown{fill:#467078}
+.night .wall{fill:#bdacc9}
+.night .tiles{fill:#8775ac}
+.night .pane{fill:#ffe092;filter:drop-shadow(0 0 5px #ffcb64)}
+.night .scene .art:not(.butterfly),.night .cottage{stroke:#30233d}
+.night .scene .note path{stroke:#ffe8bd}
+.night .moon{filter:drop-shadow(0 0 11px #fecc784d)}
+.night .sprigs .lavender{filter:brightness(.85)}
+.night h1{color:#f4eaff}
+.constellations{position:absolute;inset:0;width:100%;height:70%;z-index:-2;pointer-events:none}
+.constellations,.fireflies{opacity:0;transition:opacity .45s}
+.night .constellations,.night .fireflies{opacity:1}
+.fireflies{filter:drop-shadow(0 0 4px #ffe184)}
+.field{inset:0;width:100%;height:100%;pointer-events:none}
+.cottage .pane,.wall,.tiles,.clouds,.crown,.field path,.hills path{transition:fill .4s}
+.butterfly{width:11%;position:absolute;pointer-events:none}
+.scene>.butterfly{width:3.7%;left:32%;bottom:60%;rotate:-14deg}
+.night .scene>.butterfly{display:none}
+.nursery>.butterfly{top:5%;right:16%;rotate:20deg;z-index:1}
+.seam{position:absolute;inset:auto 0 0;pointer-events:none}
+.hem{position:absolute;bottom:0;width:clamp(95px,13vw,200px);right:3%;stroke-width:2.5}
+#skills .hem{left:4%;scale:-1 1}
+#garden .hem{right:9%}
+#about{padding-bottom:78px}
+#about .hobbies{width:min(80%,1000px);display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:9%;padding:72px 0 12px}
+.hobbies h3{color:var(--violet);font:400 clamp(34px,3.4vw,50px) var(--hand);rotate:-2deg}
+.hobbies p{margin-bottom:0;max-width:41ch}
+.still{position:relative}
+.still .lavender{position:absolute;left:2%;width:25%;bottom:35%;transform:rotate(-7deg)}
+.still .butterfly{top:3%;left:21%;rotate:17deg}
+.still>svg:first-child{position:relative;z-index:1}
+#skills .split{grid-template-columns:34% 1fr;gap:8%}
+.toolbench{padding-top:0}
+.smallField{display:none}
+.toolbench .paws{width:82%;position:absolute;left:9%;top:43.5%;translate:0 -50%;z-index:3}
+.toolbench:before{content:"";display:block;padding-top:11%}
+.toolbench>.helper+svg{width:82%;margin:auto;position:relative;z-index:2}
+.toolbench .lavender{left:-6%;top:20%;width:40%;rotate:-22deg}
+.toolbench .bench{margin-top:-13%;width:106%;margin-left:-3%}
+.helper{position:absolute;top:0;left:28%;width:44%;rotate:6deg}
+.drawer{border:0;display:grid;grid-template-columns:126px 1fr;gap:20px;align-items:baseline;padding:16px 0}
+.drawer+.drawer{border-top:1.6px dashed var(--line)}
+.drawer>span{font:400 25px/1.2 var(--hand);position:relative;isolation:isolate;width:fit-content;white-space:nowrap}
+.drawer>span:after{content:"";position:absolute;inset:49% -7% 0;background:#c5abe9;rotate:-3deg;z-index:-1;border-radius:34% 10% 29% 20%;opacity:.6}
+.drawer:nth-child(even)>span:after{background:#eeb1c8;rotate:2deg}
+.night .drawer>span:after{opacity:.28}
+.drawer code{max-width:none;text-align:left;display:flex;column-gap:11px;flex-wrap:wrap;font-size:16px;line-height:1.9}
+.drawer b{font-weight:400;white-space:nowrap}
+.drawer b:not(:last-child):after{content:'·';color:var(--violet);padding-left:11px}
+.route{grid-template-columns:1fr 35%;gap:6%}
+.route ol{margin-left:0}
+.route li{border:0;padding:18px 0 18px 76px}
+.route li:nth-child(2){padding-left:96px}
+.route li h3{font-size:clamp(24px,2.15vw,33px)}
+.route li .trail{top:50%;left:2px;padding:0;background:none;width:52px;height:100%;overflow:visible}
+.route li:nth-child(2) .trail{transform:scaleX(-1);left:18px}
+.route li:last-child .trail{display:none}
+.waypoint{position:absolute;top:50%;translate:0 -50%;left:4px;border-radius:52% 44% 56% 48%;background:var(--purple);border:2px solid var(--ink);width:43px;height:44px;rotate:-9deg}
+.route li:nth-child(2) .waypoint{left:24px;background:#c0dfbb;rotate:8deg}
+.route li:last-child .waypoint{background:#f6c8d6}
+.route .waypoint svg{position:static;background:none;width:100%;height:100%;padding:8px;stroke:var(--ink);fill:#fff3c9}
+.cafe>.cottage{width:78%;margin:0 auto 0 17%;position:relative}
+.cafeHill{position:absolute;inset:auto -6% -9% -7%;height:32%;border-radius:53% 67% 45% 61%;background:var(--lawn);border:2px solid var(--ink);rotate:2deg}
+.cafe .friend{width:54%;left:-6%;bottom:-13%}
+.cafe .butterfly{left:4%;top:17%;width:14%;rotate:-16deg}
+@media(max-width:960px){
+ #skills .split{grid-template-columns:30% 1fr;gap:6%}
+ .drawer{grid-template-columns:106px 1fr;gap:12px}
+ .drawer code{font-size:14px}
+ .route{grid-template-columns:1fr 30%}
+}
+@media(max-width:900px){
+ .scene>.butterfly{left:28%;width:5%;bottom:58%}
+ .constellations{height:43%}
+}
+@media(max-width:760px){
+ #about .hobbies{grid-template-columns:1fr;gap:18px;padding-top:48px;width:85%}
+ #about{padding-bottom:52px}
+ .still{max-width:390px;margin:auto;width:100%}
+ .drawer{grid-template-columns:1fr;gap:7px}
+ .drawer>span{font-size:23px}
+ .drawer code{column-gap:8px;line-height:1.65}
+ .drawer b:not(:last-child):after{padding-left:8px}
+ #skills .toolbench{margin-top:6px;padding-top:0}
+ .route{gap:45px}
+ .route li,.route li:nth-child(2){padding-left:58px}
+ .route li:nth-child(2) .waypoint{left:9px}
+ .route li:nth-child(2) .trail{left:1px}
+ .waypoint{width:36px;height:37px;left:2px}
+ .cafe{width:61%}
+ .scene>.butterfly{left:33%;width:7%;bottom:56%}
+ .field{display:none}.smallField{display:block;inset:0;height:100%;stroke-width:1.8}
+ .constellations{height:32%;opacity:0}
+ .night .constellations{opacity:.75}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sky .clouds{animation:drift 18s ease-in-out infinite alternate}
+ .butterfly{animation:hovering 6s ease-in-out infinite}
+ .wings,.eye{transform-box:fill-box;transform-origin:center}
+ .wings{animation:flutter 4s ease-in-out infinite}
+ .steam{animation:wisp 4s ease-in-out infinite}
+ .night .fireflies circle{animation:hovering 5s ease-in-out infinite}
+ .night .constellations g:nth-child(odd),.night .fireflies circle:nth-child(even){animation:glimmer 3s ease-in-out infinite alternate}
+ .night .constellations g:nth-child(3n){animation:glimmer 5s ease-in-out infinite alternate-reverse}
+ .helper{transition:translate .4s}
+ .toolbench:hover .helper{translate:0 -9%}
+}
+@keyframes drift{from{translate:-1% 0}to{translate:1.1% 0}}
+@keyframes hovering{50%{translate:4px -7px;transform:rotate(7deg)}}
+@keyframes flutter{0%,15%,30%,100%{transform:scaleX(1)}8%,23%{transform:scaleX(.58)}}
+@keyframes wisp{0%{opacity:0;translate:0 6px}50%{opacity:1}100%{opacity:0;translate:0 -8px}}
+@keyframes glimmer{from{opacity:.35}to{opacity:1}}

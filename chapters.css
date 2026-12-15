@@ -1,0 +1,133 @@
+﻿/* Paper, inks and chapter headings */
+.page{--violet:#704598;--binding:#b498d3;--line:#9478ac;--wash:#eadef9;--stock:#fffdf6}
+.night{--violet:#e1c1ff;--line:#bb9ed5;--binding:#6d5288;--wash:#453758;--stock:#373247}
+.page::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(/grain.svg);opacity:.045;z-index:6}
+.page p{line-height:1.62}
+nav{font-size:clamp(18px,1.45vw,23px);gap:clamp(16px,2.45vw,42px)}
+nav a:hover,.wrap a,summary,small{color:var(--violet)}
+.quick{background:var(--purple)}
+main .wrap{width:min(86%,1100px);padding-block:78px}
+main h2{font-size:clamp(40px,4.65vw,69px);text-wrap:balance;color:var(--violet)}
+main h3{font-weight:550;line-height:1.14}
+main small{font-size:14px;letter-spacing:.09em}
+.edge{fill:var(--paper);position:absolute;width:100%;height:clamp(22px,4vw,66px);bottom:-1px;pointer-events:none}
+.friend{stroke-width:3.2}
+.wrap .friend{pointer-events:none}
+#skills,#garden{padding-bottom:32px}
+#skills{background:var(--wash)}
+#about{background:var(--wash);padding:82px 0 114px;border:0}
+#about .book{position:relative;grid-template-columns:41% 1fr;gap:7%;background:var(--stock);border:2px solid var(--ink);border-radius:17px 27px 22px 13px;padding:46px 5%;box-shadow:0 5px var(--paper),0 7px var(--ink),0 0 0 12px var(--binding),0 0 0 14px var(--ink);rotate:-.6deg}
+.book:before{content:"";width:34px;position:absolute;left:42%;top:4%;bottom:4%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='32'%3E%3Cpath d='M4 12q12 -8 26 0' stroke='%2378608b' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y}
+.book h2{font-size:clamp(36px,3.6vw,54px);margin-bottom:14px}
+.book p{font-size:clamp(17px,1.33vw,20px)}
+.book .portrait{position:relative;width:82%;margin:0 auto 40px 0}
+.book .draw{position:absolute;width:54%;bottom:-23%;right:-16%;rotate:9deg}
+.book .portrait span{display:block;text-align:left;rotate:2deg;font-size:22px;max-width:60%}
+.book:after,.capture figure:before,.pageNote:before{content:"";position:absolute;width:100px;height:26px;top:-12px;left:36%;background:#f1bfd5d9;rotate:-6deg;z-index:1;clip-path:polygon(0 0,100% 0,97% 29%,100% 55%,97% 81%,100% 100%,0 100%,3% 70%,0 49%,3% 18%)}
+.book:after{left:76%;background:#af94ddeb;rotate:5deg}
+/* The workbench */
+#projects{padding-top:46px}
+.capture{display:grid;grid-template-columns:1fr 45%;gap:8%;padding:47px 0;border:0;position:relative}
+.capture+.capture{border-top:2px dashed var(--binding)}
+.capture:nth-of-type(odd){grid-template-columns:45% 1fr}
+.capture:nth-of-type(odd) figure{grid-area:1/1;rotate:-2deg}
+.capture figure{position:relative;rotate:1.6deg;border:1.8px solid var(--line);padding:12px;background:var(--stock);box-shadow:4px 5px var(--wash);max-width:100%;text-align:center}
+.capture:nth-of-type(even) figure:before{background:#b69bddd6;rotate:4deg}
+.capture figure a{display:block;cursor:zoom-in}
+.capture img{object-fit:contain;border:0;border-radius:2px;max-height:330px}
+.capture figcaption{margin:9px 0 0;font-size:22px;line-height:1.12}
+.capture h3{margin-top:4px}
+.capture code,.drawer code{font-size:15px;line-height:1.65}
+.capture .links a{font-weight:800}
+.capture .links svg{width:18px}
+.capture summary{font-size:23px}
+#lab{grid-template-columns:1.1fr 1fr;gap:8%;position:relative;border:2.5px solid var(--ink);border-radius:35px 18px 32px 19px;background:var(--wash);rotate:0;margin:44px 0 12px;padding:42px 5%;box-shadow:0 6px var(--binding)}
+#lab .monitor{width:82%;position:relative;background:#bca3e5;border:3px solid var(--ink);padding:13px 13px 8px;border-radius:25px;rotate:3deg;margin:0 0 20px auto}
+.display{border-radius:17px;background:#fffcf0;border:3px solid var(--ink);padding:6%}
+.monitor figcaption{font-size:20px;color:var(--ink)}
+.monitor .lab{position:absolute;bottom:-14%;left:-51%;width:72%;rotate:-4deg}
+.toolbench,.cafe{position:relative;isolation:isolate}
+.toolbench .lavender{position:absolute;width:44%;top:-8%;left:-15%;z-index:-1;rotate:-25deg}
+#skills .split{grid-template-columns:30% 1fr;gap:10%}
+.drawer{border-bottom:2px dashed var(--line)}
+.route{display:grid;grid-template-columns:1fr 30%;align-items:center;gap:7%}
+.route ol{margin-left:14px}
+.route li{position:relative;border-color:var(--binding);padding:15px 0 15px 36px}
+.route li svg{position:absolute;left:-20px;background:var(--paper);width:37px;height:43px;padding:5px}
+.cafe>.art:first-child{width:86%;margin-left:auto}
+.cafe .friend{position:absolute;width:58%;bottom:-10%;left:-8%}
+/* Glasshouse and writing desk */
+#garden{background:var(--sage)}
+.journal{grid-template-columns:1.05fr 1fr;gap:7%;margin-top:14px}
+.nursery{position:relative;aspect-ratio:460/330}
+.glass{position:absolute;inset:0;height:100%}
+.plants{position:absolute;inset:auto 6% 6%;align-items:end}
+.plants button{width:33%;color:var(--ink)}
+.plants button span{background:#ffd0a9;border:2px solid var(--ink);border-radius:4px 4px 17px 17px;width:94%;min-height:60px;display:grid;place-items:center;font-size:clamp(18px,1.45vw,24px);padding:2px 6px}
+.plants button[aria-pressed=true] span{background:var(--purple)}
+.plants button svg{width:80%}
+.pageNote{position:relative;background:var(--stock);padding:34px 30px}
+.pageNote h3{max-width:77%}
+.pageNote .garden{position:absolute;right:-5%;width:29%;top:-19%}
+#contact{grid-template-columns:32% 1fr;gap:10%;padding-top:56px}
+.post .friend{position:absolute;bottom:-9%;left:-20%;width:59%}
+.post{translate:7% 0}
+.plants button svg{transform-origin:bottom;margin-bottom:-4px}
+.plants button[aria-pressed=true] svg,.plants button:hover svg{transform:rotate(7deg) scale(1.06)}
+.plants button span{position:relative}
+.letter{background:var(--stock);border:2px solid var(--line);position:relative;padding:40px 7%;rotate:-1deg;box-shadow:6px 7px var(--binding);border-radius:6px}
+.letter h2{font-size:clamp(36px,3.8vw,58px);max-width:80%}
+.stamp{position:absolute;width:19%;right:4%;top:6%;rotate:10deg}
+.letter .links{border-block:1.5px dashed var(--binding);padding:16px 0;gap:12px 20px}
+.letter>a{font:23px var(--hand)}
+@media(max-width:960px){
+nav{font-size:17px}
+main .wrap{padding-block:55px}
+#about .book{grid-template-columns:35% 1fr;padding-inline:4%}
+.book:before{left:36%}
+.book .draw{bottom:-48%}
+.book .portrait span{max-width:90%}
+.journal{grid-template-columns:1fr;gap:42px}
+.nursery{width:min(100%,500px);margin:auto}
+.pageNote .garden{width:112px;top:-36px;right:-2%}
+#lab{gap:4%}
+.monitor .lab{bottom:-36%}
+}
+@media(max-width:760px){
+main .wrap{width:87%;padding-block:45px}
+#about{padding:50px 0 74px}
+#about .book{display:flex;flex-direction:column;gap:32px;padding:26px 6%;rotate:0;box-shadow:0 0 0 7px var(--binding),0 0 0 9px var(--ink)}
+.book:before{width:100%;height:25px;background-repeat:repeat-x;top:-10px;left:0}
+.book:after{display:none}
+.book .portrait{width:52%;margin:0 auto 0 3%}
+.book .draw{width:89%;right:-80%;bottom:7%}
+.book .portrait span{font-size:17px;max-width:145%;width:145%;text-align:center;position:relative;top:12px}
+.book h2{font-size:34px}
+.capture,.capture:nth-of-type(odd){display:flex;flex-direction:column;align-items:stretch;gap:26px;padding:30px 0}
+.capture figure{order:-1;align-self:center;width:min(100%,460px)}
+.capture figcaption{font-size:19px}
+.drawer{flex-direction:column;gap:4px}
+.drawer code{text-align:left;max-width:100%}
+#contact .letter{margin-top:12px}
+.capture img{max-height:270px}
+.capture code,.drawer code{font-size:14px}
+#lab{display:flex;flex-direction:column;gap:32px;padding:26px 6%}
+#lab .monitor{width:70%;margin:0 1% 22px auto;max-width:290px;padding:8px}
+.monitor .lab{bottom:-14%;left:-56%}
+.monitor figcaption{font-size:16px}
+#skills .split,#contact,.route{display:flex;flex-direction:column;gap:24px}
+.toolbench,.cafe,.post{width:52%;max-width:224px;margin:auto}
+.cafe{order:-1}
+#skills .split>div:last-child{width:100%}
+.drawer{font-size:18px}
+.route li{padding-left:24px}
+#garden,#skills{padding-bottom:16px}
+.plants button span{font-size:clamp(15px,4.2vw,20px);padding:1px;min-height:46px}
+.pageNote{padding:25px 18px}
+.pageNote .garden{width:29%;top:-12px}
+.journal{gap:36px}
+.letter{padding:27px 6%}
+.letter h2{margin-bottom:12px}
+.letter .links{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}

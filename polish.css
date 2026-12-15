@@ -1,0 +1,135 @@
+﻿/* The atlas uses the same drawing palette as the town, on warm paper in both themes. */
+.mapShortcut{display:grid;place-items:center;min-width:32px;min-height:32px}
+.mapShortcut svg{width:21px}
+.paperDialog:has(.atlas){
+ width:min(94vw,920px,144svh);max-height:94svh;
+ color:#493653;background:#fff2cf url(/grain.svg);background-blend-mode:soft-light;
+ border:2px solid #98694d;border-radius:3% 2% 3% 1.6% / 2% 4% 3% 4%;
+ box-shadow:0 6px 0 #ae7e58,0 10px 24px #39273d42
+}
+.paperDialog:has(.atlas) .sheet{padding:8px}
+.paperDialog:has(.atlas) .dismiss{z-index:2;background:#fffaf0;border:1.5px solid #98694d;border-radius:50%;right:16px;top:16px}
+.parchment{border:1.5px dashed #bf905d;border-radius:inherit;overflow:hidden}
+.mapTitle{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:10px}
+.mapTitle h2{font:400 clamp(32px,4.2vw,53px)/1.08 var(--hand);margin:0;text-align:center;color:#603b6b}
+.mapTitle .lavender{width:36px;rotate:-25deg}
+.mapTitle .lavender:last-child{rotate:25deg}
+.atlas{position:relative;aspect-ratio:1.86;isolation:isolate;margin-inline:1%}
+.routeMap{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.routeMap.narrow{display:none}
+.copse{position:absolute;width:4%;translate:-50% -50%;z-index:-1;pointer-events:none}
+.copse:has(.lavender){width:7%}
+.landmark,.wishWell{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:15%;display:grid;justify-items:center;outline-offset:1px}
+.landmark>.art,.mapGlass{width:78%}
+.landmark .mapGlass>.glass{position:static;height:auto}
+.landmark span{font:500 clamp(14px,1.5vw,18px) var(--round);white-space:nowrap;color:#493653;background:#fffbef;padding:4px 12px;border:1.6px solid #9b7258;border-radius:20px;margin-top:-5px;box-shadow:0 2px #b78969}
+.landmark[aria-current] span{background:#e8d7ff;border-color:#754699;box-shadow:0 2px #754699}
+.landmark b{color:#794698}
+.landmark:hover,.landmark:focus-visible,.wishWell:hover{transform:translateY(-3px);text-decoration:none}
+.wishWell{left:50%;top:52%;width:9%;min-width:44px;min-height:44px;align-items:center}
+.legend{font:500 16px var(--round);text-align:center;padding:5px 4px 12px;color:#623e76}
+@media(prefers-reduced-motion:no-preference){
+ .paperDialog[open]:has(.atlas){animation:unfold .4s cubic-bezier(.2,.78,.2,1)}
+ @keyframes unfold{from{transform:perspective(900px) rotateX(-9deg) scaleY(.77);opacity:.55}to{transform:perspective(900px) rotateX(0) scaleY(1);opacity:1}}
+}
+@media(max-width:620px){
+ .paperDialog:has(.atlas){width:min(96vw,460px)}
+ .mapTitle{gap:5px}.mapTitle .lavender{width:24px}
+ .paperDialog:has(.atlas) .dismiss{width:36px;height:36px;top:12px;right:12px}
+ .atlas{aspect-ratio:auto;height:clamp(436px,71svh,590px)}
+ .landmark{left:var(--sx);top:var(--sy);width:43%}
+ .landmark>.art,.mapGlass{width:clamp(58px,10svh,79px)}
+ .landmark span{padding:4px 8px}
+ .routeMap.wide,.copse{display:none}
+ .routeMap.narrow{display:block}
+ .wishWell{top:50%}
+ .legend{font-size:14px}
+}
+@media(max-height:510px) and (min-width:621px){.paperDialog:has(.atlas){width:min(93vw,710px)}}
+.page{font-size:clamp(16px,1.4vw,18px)}
+nav{font-size:16px;gap:clamp(12px,2.1vw,34px)}
+.capture{padding-block:32px}
+.capture code,.drawer code{font-size:clamp(14px,1.2vw,16px)}
+.page:not(.night){--text:#493557;--violet:#623988}
+.night{--text:#fff7ed;--violet:#e6cdff}
+.drawer>span:after{opacity:.42}
+.night .drawer>span:after{opacity:.2}
+@media(max-width:760px){.capture,.capture:nth-of-type(odd){gap:19px;padding:24px 0}}
+@media(min-width:901px) and (max-width:1100px){.row{gap:12px;width:94%}nav{gap:14px}}
+
+
+@media(max-width:430px){
+ .row{gap:7px}
+ .mapShortcut{min-width:24px}
+ .mapShortcut svg{width:20px}
+}
+@media(max-width:355px){
+ .brand{font-size:17px}
+ .row{gap:5px}
+ .quick{padding-inline:6px}
+}
+
+
+.growth{width:38px;right:1vw;filter:drop-shadow(0 2px 3px #49365340)}
+.navPetals{position:fixed;z-index:55;top:0;left:0;pointer-events:none}
+.navPetals i{opacity:0;position:absolute;width:8px;height:12px;background:#c5a1ef;border:1px solid #8958ae;border-radius:85% 15% 70% 30%}
+.navPetals i:nth-child(2){background:#edd2ff}
+.peek{pointer-events:auto;position:absolute;right:10%;bottom:clamp(5px,1.1vw,16px);width:clamp(59px,7vw,98px);aspect-ratio:1.36;overflow:hidden}
+#skills .peek{left:10%;right:auto}
+.kitten{display:block;position:relative}
+.peek .toes{position:absolute;bottom:-1px;left:0}
+.peek .tinyHeart{top:23%;right:2%;font-size:18px}
+.starTrail{position:absolute;z-index:2;opacity:0;pointer-events:none;width:clamp(90px,13vw,192px);min-height:44px}
+.star-west{left:4%;top:4%}
+.star-east{right:4%;top:52%}
+.starTrail svg{width:100%;height:auto;overflow:visible}
+.night .starTrail{opacity:1;pointer-events:auto}
+.starTrail[aria-pressed=true] polyline{stroke:#ffdf93;stroke-dasharray:none}
+.starTrail:is(:focus-visible,:hover,[aria-pressed=true]) path{fill:#fff9d1;stroke:#ffcd73;stroke-width:1.8}
+.starTrail[aria-pressed=true] svg{scale:1.09}
+@media(max-width:900px){
+ .star-east{top:68%;right:7%}
+ .star-west{top:1%;left:12%}
+}
+@media(max-width:620px){
+ .starTrail{width:76px}
+ .star-west{left:11%;top:2%}
+ .star-east{top:7%;right:18%}
+ .peek{right:5%;bottom:6px}
+ #skills .peek{left:6%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero .intro>:is(.hello,h1,p,.actions){animation:welcome .52s cubic-bezier(.22,.68,.3,1) backwards}
+ .hero .intro h1{animation-delay:65ms}
+ .hero .intro .role{animation-delay:120ms}
+ .hero .intro p:last-of-type{animation-delay:170ms}
+ .hero .intro .actions{animation-delay:220ms}
+ .peek .eye{animation:blinks 9s infinite}
+ .peek:is(:hover,:focus-visible) .ear,.friend:is(:hover,:focus-visible) .ear{animation:twitch .52s}
+ .littlePaw{transform-box:fill-box;transform-origin:bottom}
+ .peek:is(:hover,:focus-visible,:active) .littlePaw:last-child{animation:helloPaw .68s}
+ .starTrail{transition:opacity .46s .34s}
+ .starTrail svg{transition:scale .3s}
+ .night .starTrail path:nth-child(odd){animation:glimmer 3s ease-in-out infinite alternate}
+ .night .starTrail[aria-pressed=true] path{animation:starPulse 1.9s ease-in-out infinite alternate}
+ .night .scene .pane{animation:windowGlow 5s .85s ease-in-out infinite alternate}
+ @keyframes windowGlow{from{fill:#ffe092}to{fill:#fff1bf}}
+ @keyframes welcome{from{opacity:.08;translate:0 9px}to{opacity:1;translate:0 0}}
+ @keyframes helloPaw{25%,70%{translate:0 -9px;rotate:14deg}50%{translate:0 -7px;rotate:-9deg}}
+ @keyframes starPulse{from{opacity:.8}to{opacity:1}}
+}
+/* Crossfade one background plane instead of repainting every chapter per frame. */
+.page{isolation:isolate;background:#fff8ed;transition:none}
+.page::before{content:"";position:fixed;inset:0;z-index:-1;background:#262540;opacity:0;pointer-events:none}
+.night.page::before{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .page::before{transition:opacity .8s ease}
+ .intro{transition:color .8s ease}
+ .page .resting,.page .resting *{transition:none!important}
+}
+.night .scene .pane{filter:brightness(1.045)}
+.fireflies{filter:none}
+
+
+/* ScrollTrigger may restore inline scroll behavior after a live preference change. */
+@media(prefers-reduced-motion:reduce){html,body{scroll-behavior:auto!important}}

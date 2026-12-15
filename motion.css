@@ -1,0 +1,68 @@
+﻿/* Native SVG cursors retain browser hit testing. The trailing layer is visual only. */
+main,main [id],main :is(a,button,summary,[tabindex]){scroll-margin-top:var(--offset,104px)}
+header{position:sticky;top:0;z-index:10;background:var(--paper);transition:background .4s}
+header:has([aria-expanded=true]){max-height:100svh;overflow:auto;overscroll-behavior:contain}
+nav a,.actions .pill{position:relative}
+nav a::after{content:"";position:absolute;top:102%;height:7px;left:0;right:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='8' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M3 6Q34 0 97 4' stroke='%23ba89db' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100%;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:is(:hover,:focus-visible,[aria-current]){text-decoration:none}
+nav a:is(:hover,:focus-visible,[aria-current])::after{transform:scaleX(1)}
+.growth{position:fixed;right:1.1vw;bottom:8vh;width:32px;fill:#8fbb91;stroke:#527e65;stroke-width:1.5;z-index:5;pointer-events:none}
+.growth g,.ear,.wave{transform-box:fill-box;transform-origin:bottom}
+.sprigCursor .page{cursor:url(/sprig.svg) 2 2,auto}
+.sprigCursor :is(p,h1,h2,h3,figcaption,code,small,.description,.role,input,textarea,[contenteditable=true],.drawer,.route li){cursor:text}
+.sprigCursor .page :is(a,button,summary,[role=button]){cursor:url(/paw.svg) 14 2,pointer}
+.sprigCursor .page [draggable=true]{cursor:grab}
+.sprigCursor.gripping .page *,.sprigCursor [draggable=true]:active{cursor:grabbing}
+.cursorFX,.cursorFX *{pointer-events:none}
+.cursorFX{position:fixed;inset:0;overflow:hidden;z-index:50;contain:strict}
+.cursorFX>*{position:absolute;top:0;left:0;opacity:0;will-change:transform}
+.cursorFX .halo{width:24px;height:24px;margin:-12px;border-radius:50%;background:#bd8adb38;opacity:1}
+.dust{color:#b781dd;text-shadow:0 0 1px #fff;font:13px/1 serif;margin:-6px}
+.bloom{width:34px;height:34px;margin:-17px}
+.momo span{position:absolute;top:0;right:5%;color:#e76b98;font:30px/1 Arial;pointer-events:none}
+.returnHome>span{display:inline-block;width:48px;position:relative}
+.wave{width:39%;position:absolute;bottom:0;right:-4%}
+.capture img{height:auto}
+.hero{overflow:clip}
+main :focus-visible{scroll-margin-bottom:1rem}
+main :is(article .description,.letter,.pageNote,.book,#lab):focus-within{opacity:1!important}
+.sky{translate:0 var(--sky-shift,0)}
+.scene>:is(.hills,.house,.tree,.momo,.note){translate:0 var(--hill-shift,0)}
+.scene>:is(.field,.smallField,.sprigs){translate:0 var(--herb-shift,0)}
+/* Keep the active target stable as Momo breathes. */
+@media(prefers-reduced-motion:no-preference){
+ .resting *{animation-play-state:paused!important}
+ .page :is(.band,.book,.letter,.pageNote,#lab){transition:background-color .4s,border-color .4s}
+ .page :is(button,.pill){transition:transform .18s,scale .15s}
+ .page :is(button,.pill):active{scale:.965}
+ .capture figure{transition:scale .28s,translate .28s}
+ .drawer b{transition:translate .18s,color .18s}
+ .actions .pill:after{content:"✦";color:#bc83d2;pointer-events:none;position:absolute;top:-13px;right:3px;font-size:21px;opacity:0}
+ .actions .pill:is(:hover,:focus-visible):after{animation:twinkle .65s both}
+ .momo>.art,.friend{transform-origin:bottom;animation:breathe 5.6s ease-in-out infinite}
+ .momo .eye,.friend .eye,.helper .eye{animation:blinks 14.3s infinite}
+ .momo:is(:hover,:focus-visible) .ear,.brand:hover .ear{animation:twitch .55s ease-out}
+ .sprigs .stalk{transform-box:fill-box;transform-origin:bottom center;animation:sway 6.2s ease-in-out infinite alternate}
+ .sprigs g:nth-child(2n) .stalk{animation-delay:-3s}
+ .wave{animation:wave 4s infinite ease-in-out}
+ .returnHome:hover .wave{animation-duration:1.3s}
+ .display g{animation:overlay .28s ease-out}
+ @media(hover:hover){
+  .capture figure:is(:hover,:focus-within){scale:1.02;translate:0 -3px}
+  .drawer b:hover{translate:0 -2px;color:var(--violet)}
+ }
+}
+@keyframes overlay{from{opacity:0}to{opacity:.76}}
+@keyframes sway{from{rotate:-2deg}to{rotate:3deg}}
+@keyframes breathe{50%{scale:1.004 1.017}}
+@keyframes blinks{0%,17%,19%,48%,50%,52%,54%,89%,91%,100%{transform:scaleY(1)}18%,49%,53%,90%{transform:scaleY(.06)}}
+@keyframes twitch{35%{rotate:-8deg}70%{rotate:4deg}}
+@keyframes wave{0%,32%,100%{rotate:0deg}8%,24%{rotate:24deg}16%{rotate:-9deg}}
+@keyframes twinkle{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.05;translate:3px -5px}}
+@media(max-width:1119px){.growth{display:none}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .cursorFX,.growth{display:none}
+}
+@media print{header{position:static}.cursorFX,.growth{display:none}main *{opacity:1!important}}

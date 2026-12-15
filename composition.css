@@ -1,0 +1,143 @@
+﻿/* Town skyline */
+.hero h1{font-size:clamp(60px,10.2vw,197px)}
+.foothills{height:121%;left:0;width:100%;pointer-events:none}
+.bankside{display:flex;width:12%;pointer-events:none;align-items:end;z-index:1}
+.scene .bankside.left{left:0}
+.scene .bankside.right{right:0;scale:-1 1}
+.bankside .lavender{width:64%;rotate:9deg;margin-bottom:-6%}
+.bankside .lavender+.lavender{width:45%;margin-left:-22%;rotate:22deg}
+@media(max-width:650px){.hero h1{font-size:14vw}.bankside{display:none}.foothills{height:112%}}
+/* Signposts */
+.row nav{font-size:18px;font-weight:600;color:var(--text)}
+@media(min-width:1140px){.row nav{gap:clamp(24px,2.5vw,44px);font-size:19px}}
+@media(min-width:901px) and (max-width:1139px){.row nav{font-size:17px;gap:14px}}
+.scene .bankside.left{left:7%;width:9%}
+@media(min-width:901px){
+ main #projects{width:min(86%,1260px)}
+ #projects .capture{grid-template-columns:1fr 54%;gap:7%}
+ #projects .capture:nth-of-type(odd){grid-template-columns:54% 1fr}
+ #projects .capture img{max-height:455px;width:100%}
+ #projects .capture figure{rotate:1deg}
+ #projects .capture:nth-of-type(odd) figure{rotate:-1deg}
+ .capture code{position:relative;display:block}
+ .capture code svg{position:absolute;width:3.8vw;right:103%;stroke:var(--violet)}
+ .capture:nth-of-type(even) code svg{left:102%;scale:-1 1}
+}
+@media(max-width:900px){.capture code svg{display:none}}
+.capture .links a{border-bottom:2px solid var(--violet);text-decoration:none;display:inline-flex;gap:5px;align-items:center}
+/* Linen cover, paper leaves and wire binding */
+.paperDialog:has(.scrapbook){width:min(94vw,820px);background:#a78bc4;color:#503856;border:2px solid #523b60}
+.sheet:has(.scrapbook){padding:12px}
+.scrapbook{display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:24px 0;padding:48px 10px 32px;isolation:isolate}
+.scrapbook:before,.scrapbook:after{content:'';position:absolute;inset:0 50% 0 0;border-radius:8px 26px 7px 8px;background:#fff9e9 url(/grain.svg);background-blend-mode:soft-light;box-shadow:0 3px #e4cba9,inset -4px 0 #ecdabd;z-index:-1}
+.scrapbook:after{inset:0 0 0 50%;scale:-1 1}
+.scrapbook .collection{display:contents}
+.dedication{grid-column:span 2;text-align:center;align-self:center;padding:12px 9%;background:#f6e3f1;margin:0 9%;rotate:-3deg;position:relative}
+.dedication:before,.scrapbook li:nth-child(3):after{content:'';position:absolute;top:-10px;left:34%;width:32%;height:21px;background:#b7cfa9cc;rotate:4deg}
+.scrapbook h2{color:#63427c;font:34px/1 var(--hand);margin:0}
+.scrapbook p{font:700 16px/1.4 "Nunito Variable",sans-serif;margin:8px 0 0;color:#503856}
+.scrapbook li{position:relative;width:auto;min-width:0;align-content:center}
+.scrapbook li:nth-child(3){grid-column:span 2}
+.scrapbook li:nth-child(3):after{background:#e6acd1aa;width:20%;left:39%;rotate:-6deg}
+.scrapbook .keepsake{width:min(102px,74%)}
+.scrapbook .missing .keepsake{background:transparent!important;border:2px dashed #846f89;box-shadow:none;outline:none;opacity:1;filter:none}
+.scrapbook .missing svg{filter:grayscale(1);opacity:.36}
+.scrapbook .found .keepsake{box-shadow:0 0 0 4px white,2px 5px 0 3px #d9c5dd}
+.sheet:has(.scrapbook):after{content:'';position:absolute;width:30px;height:8px;top:18%;left:calc(50% - 15px);border-radius:8px;border:1px solid #604662;background:#bfa8db;box-shadow:0 36px #9a80b7,0 180px #9a80b7,0 216px #9a80b7;pointer-events:none}
+.sheet:has(.scrapbook) .dismiss{z-index:2;color:#523b60}
+@media(max-width:660px){
+.scrapbook{grid-template-columns:1fr 1fr;padding:34px 0 16px;gap:14px 0}
+.scrapbook li:nth-child(3){grid-column:auto}
+.scrapbook .keepsake{width:70px}
+.scrapbook li{font-size:17px;gap:7px}
+.scrapbook li:last-child{grid-column:span 2}
+.scrapbook:before{right:0}.scrapbook:after,.sheet:has(.scrapbook):after{display:none}
+.dedication{rotate:-1deg;padding:6px;margin:0 5%}
+}
+/* A fitted wooden case beside Momo's bench */
+.cabinet{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#92647c;border:2px solid #573d57;padding:6px;border-radius:13px;box-shadow:0 5px #573d57;margin-top:58px}
+.cabinet:before{content:'';position:absolute;bottom:100%;left:33%;width:34%;height:33px;border:8px solid #c3a3d9;border-bottom:none;outline:2px solid #573d57;border-radius:18px 18px 0 0}
+.cabinet .drawer{display:block;position:relative;padding:14px 18px 22px;background:var(--stock);border:0;border-radius:6px;box-shadow:inset 0 -6px #dfb7af}
+.cabinet .drawer:after{content:'';position:absolute;bottom:2px;left:42%;width:16%;height:11px;border-radius:0 0 16px 16px;background:#efca81;border:2px solid #573d57}
+.cabinet .drawer code{margin-top:6px;line-height:1.65;column-gap:7px;font-size:15px}
+.cabinet .drawer b:after{padding-left:7px}
+.cabinet .drawer span{display:block;margin-left:3px}
+.cabinet .drawer:nth-child(3) span:after{background:#8ab992}
+.cabinet .drawer:nth-child(4) span:after{background:#f4cc79}
+@media(max-width:600px){.cabinet{grid-template-columns:1fr}.cabinet .drawer{padding:10px 13px 18px}.cabinet .drawer code{font-size:14px}}
+/* Meandering footpath */
+.route aside,.route li .trail+.trail{display:none}
+@media(min-width:801px){
+ #journey .route{position:relative;display:block}
+ .route ol{display:grid;grid-auto-rows:1fr}
+ #journey .route li{padding:24px 0 24px 40%;margin:0}
+ #journey .route li:nth-child(2){padding:24px 40% 24px 0;text-align:right;justify-content:end}
+ .route li:nth-child(2) h3{justify-content:end}
+ #journey .waypoint{left:32%;translate:-50% -50%}
+ #journey li:nth-child(2) .waypoint{left:68%}
+ .route li .trail:first-child{display:none}
+ #journey li:not(:last-child) .trail+.trail{display:block;left:32%;width:36%}
+ .route>.cafe{position:absolute;width:19%;right:0;top:34%;max-width:none}
+ .route aside{padding:0;margin:0;background:none;display:flex;align-items:end;position:absolute;left:8%;width:16%;top:4%}
+ .route aside:nth-of-type(2){top:auto;bottom:4%;left:11%}
+ .route aside svg{width:55%}
+ .route aside .lavender{margin:0 -12%;position:relative;z-index:1}
+}
+/* Greenhouse beds */
+.potting,.cuttings{position:absolute;pointer-events:none}
+.potting{inset:0;overflow:visible}
+.cuttings{right:-17%;width:25%;bottom:18%;rotate:17deg}
+.nursery .plants button svg{width:87%}
+.nursery .plants button:nth-child(2) svg{width:100%}
+.nursery .plants button span{border-radius:5px 5px 24px 24px;box-shadow:inset 0 7px #ffffff55,inset 0 -6px #9a5f7024}
+#garden .journal{gap:10%}
+@media(max-width:1100px){.journal .nursery{width:84%}}
+@media(max-width:640px){.journal .nursery{width:95%}.nursery .plants button span{font-size:15px}.cuttings{right:-12%}}
+/* One paper ground, with local patches of colour behind the illustrations */
+.page main :is(#about,#skills,#garden).band{background:transparent;isolation:isolate}
+.page main .band:before{content:"";position:absolute;z-index:-1;pointer-events:none}
+main .band:not(#about):before{mask:none}
+main #about.band:before{inset:-1px 0 auto;height:clamp(70px,16vw,270px);background:var(--lawn);border-radius:0 0 60% 38% / 0 0 75% 46%}
+main #skills.band:before{inset:15% auto 14% -7%;width:52%;height:auto;rotate:-6deg;background:var(--wash);border-radius:28% 67% 44% 53% / 39% 42% 60% 57%}
+main #garden.band:before{inset:28% 0 10% 24%;height:auto;background:var(--sage);border-radius:55% 12% 29% 38% / 54% 44% 28% 42%}
+.verge{position:absolute;bottom:0;left:14%;display:flex;align-items:end;width:clamp(65px,9vw,134px)}
+.verge svg{width:60%}.verge svg+svg{width:45%;margin-left:-17%;rotate:14deg}
+#skills .verge{left:78%;width:clamp(55px,7vw,98px)}
+#garden .verge{left:67%}
+#garden .journal{column-gap:10%;row-gap:48px}
+@media(max-width:800px){
+ main #skills.band:before{inset:2% 8% auto;width:84%;height:22%}
+ main #garden.band:before{inset:35% 0 8% 9%}
+ .journal .nursery{width:min(86%,460px)}
+ .potting{width:96%;left:2%}
+ .cuttings{right:-13%}
+ #garden.band,#skills.band{padding-bottom:44px}
+ #about.band{padding-bottom:74px}
+}
+
+/* Production readability and optional village controls */
+.page header nav a{font-weight:700;padding-block:5px}
+main .wrap p{line-height:1.65;text-wrap:pretty}
+main .drawer code{font-size:clamp(15px,1.15vw,17px)}
+main .drawer span{font-weight:600}
+.hero .intro .role{font-weight:600}
+article details{scroll-margin-top:110px}
+.page::after{opacity:.064}
+@media(min-width:1000px){
+ main .wrap{padding-block:68px}
+ #projects,#journey{position:relative}
+ :is(#projects,#journey)::after{content:"";position:absolute;top:35%;right:-7%;width:5%;height:95px;background:url(/lavender.svg) center/contain no-repeat;opacity:.65;pointer-events:none}
+ #journey::after{left:-7%;transform:scaleX(-1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .landmark>:first-child{transform-origin:bottom;transition:transform .24s ease-out}
+ .landmark:is(:hover,:focus-visible)>:first-child{transform:rotate(-3deg) scale(1.07)}
+}
+@media(prefers-reduced-motion:reduce){
+ .atlas .landmark:is(:hover,:focus-visible){transform:none}
+}
+.chat{position:fixed;bottom:16px;left:50%;translate:-50%;z-index:15;background:var(--paper);border:2px solid;border-radius:24px;padding:12px 16px;width:min(94%,390px);box-shadow:0 5px 16px #45285424}
+.chat [role=status]:not(:empty){position:static;translate:none;border:none;padding:0;max-width:100%;font-size:21px}
+.routes{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700}
+.routes a{text-decoration:underline;padding-block:9px}
+.routes button{padding:8px}
